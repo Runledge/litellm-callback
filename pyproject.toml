@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "runledge-litellm"
+version = "0.1.0"
+description = "Runledge Gate callback for LiteLLM — check LLM calls against your rules before they run, and record what they cost."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Runledge" }]
+keywords = ["litellm", "llm", "gateway", "guardrails", "approvals", "audit"]
+dependencies = [
+    "httpx>=0.23",
+    "litellm>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://runledge.com"
+Repository = "https://github.com/Runledge/guard"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/runledge_litellm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
