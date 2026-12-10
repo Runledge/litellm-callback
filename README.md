@@ -33,7 +33,7 @@ and it should never be described as doing so.
 ## Install
 
 ```sh
-pip install runledge-litellm
+pip install git+https://github.com/Runledge/litellm-callback
 ```
 
 Wire it into a LiteLLM proxy (gateway) deployment — the pre-call hook
